@@ -1,0 +1,126 @@
+<!DOCTYPE html><html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TELEGRAM REPORT</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #e3f2fd;
+    }.container {
+  max-width: 900px;
+  margin: 30px auto;
+  background: #ffffff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.header {
+  background: #2196f3;
+  color: white;
+  padding: 20px;
+  font-size: 18px;
+  font-weight: bold;
+  text-align: center;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+td {
+  padding: 15px;
+  border: 1px solid #ddd;
+  vertical-align: top;
+}
+
+.label {
+  width: 30%;
+  background: #bbdefb;
+  font-weight: bold;
+  color: #0d47a1;
+}
+
+textarea, input {
+  width: 100%;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  padding: 10px;
+  font-size: 14px;
+  box-sizing: border-box;
+}
+
+textarea {
+  height: 120px;
+  resize: none;
+}
+
+.button {
+  display: block;
+  width: 90%;
+  margin: 20px auto;
+  padding: 15px;
+  background: linear-gradient(45deg, #1e88e5, #42a5f5);
+  color: white;
+  text-align: center;
+  border-radius: 10px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: 0.3s;
+  cursor: pointer;
+}
+
+.button:hover {
+  opacity: 0.8;
+}
+
+.footer {
+  text-align: center;
+  padding: 10px;
+  font-size: 14px;
+  color: #333;
+}
+
+  </style>
+</head>
+<body><div class="container">
+  <div class="header">
+    rápjie (δ)
+  </div>  <table>
+    <tr>
+      <td class="label">Tujuan Email (opsional)</td>
+      <td>
+        <input id="email" placeholder="Contoh: abuse@telegram.org,stopCA@telegram.org">
+      </td>
+    </tr><tr>
+  <td class="label">Subject (opsional)</td>
+  <td>
+    <input id="subject" placeholder="(Opsional)">
+  </td>
+</tr>
+
+<tr>
+  <td class="label">Isi Pesan Laporan</td>
+  <td>
+    <textarea id="pesan" placeholder="Silahkan tulis laporan Anda disini."></textarea>
+  </td>
+</tr>
+
+  </table>  <div class="button" onclick="kirimEmail()">REPORT</div>  <div class="footer">
+    isi sesuai kebutuhan lalu klik tombol
+  </div>
+</div><script>
+function kirimEmail() {
+  let email = document.getElementById("email").value || "support@telegram.org";
+  let subject = document.getElementById("subject").value || "";
+  let isi = document.getElementById("pesan").value;
+
+  let link = `mailto:${email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(isi)}`;
+
+  window.open(link);
+}
+</script></body>
+</html>
